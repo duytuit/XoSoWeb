@@ -27,7 +27,8 @@ namespace XoSoWeb.Services
             {
                 if (item.Value.Count != 1 || item.Value.ToString().Length > 256) return false;
                 if (item.Key.StartsWith("utm_", StringComparison.OrdinalIgnoreCase) || item.Key.Equals("gclid", StringComparison.OrdinalIgnoreCase)
-                    || item.Key.Equals("fbclid", StringComparison.OrdinalIgnoreCase)) continue;
+                    || item.Key.Equals("fbclid", StringComparison.OrdinalIgnoreCase)
+                    || item.Key.Equals("zarsrc", StringComparison.OrdinalIgnoreCase)) continue;
                 if (!allowed.Contains(item.Key, StringComparer.OrdinalIgnoreCase)) return false;
                 var value = item.Value.ToString();
                 if (string.IsNullOrEmpty(value)
