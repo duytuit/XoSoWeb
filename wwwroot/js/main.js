@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                 ${Array.from({ length: 10 }, (_, digit) => `
                                     <tr>
                                         <th>${digit}</th>
-                                        ${columns.map(({ heads }) => `<td>${heads[digit].length ? heads[digit].join(' - ') : '-'}</td>`).join('')}
+                                        ${columns.map(({ heads }) => `<td>${heads[digit].length ? heads[digit].join(',') : '-'}</td>`).join('')}
                                     </tr>
                                 `).join('')}
                             </tbody>
