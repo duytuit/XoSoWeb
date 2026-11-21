@@ -264,6 +264,11 @@ bool called = false;
 context = new DefaultHttpContext(); context.Request.Method = "GET"; context.Request.Path = "/xo-so-mien-bac";
 await new PublicUrlMiddleware(_ => { called = true; return Task.CompletedTask; }).InvokeAsync(context, site);
 Check(called && context.Response.StatusCode == 200, "normalized route has no redirect loop");
+called = false;
+context = new DefaultHttpContext(); context.Request.Method = "GET"; context.Request.Path = "/";
+context.Request.QueryString = new QueryString("?zarsrc=31&utm_source=zalo&utm_medium=zalo&utm_campaign=zalo");
+await new PublicUrlMiddleware(_ => { called = true; return Task.CompletedTask; }).InvokeAsync(context, site);
+Check(called && context.Response.StatusCode == 200, "Zalo share tracking query reaches the home page");
 
 var cache = new MemoryCache(new MemoryCacheOptions());
 using (var catalogServices = new ServiceCollection().AddMemoryCache()
