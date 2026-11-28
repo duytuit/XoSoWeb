@@ -17,6 +17,7 @@ namespace XoSoWeb.Services
     {
         public string Title { get; set; }
         public string Description { get; set; }
+        public string Keywords { get; set; }
         public string Canonical { get; set; }
         public bool NoIndex { get; set; }
         public string StructuredJson { get; set; }
@@ -42,6 +43,8 @@ namespace XoSoWeb.Services
         ["/support"] = "Liên hệ hỗ trợ, báo lỗi hoặc gửi yêu cầu sửa thông tin kết quả xổ số.",
         ["/lien-he-quang-cao"] = "Thông tin các hình thức hợp tác và liên hệ quảng cáo trên website." };
     var description = viewData["Description"]?.ToString() ?? (descriptions.TryGetValue(path, out var desc) ? desc : "Tra cứu " + viewData["Title"] + " và các kết quả liên quan.");
+    var keywords = viewData["Keywords"]?.ToString();
+    if (string.IsNullOrWhiteSpace(keywords)) keywords = Site.SeoKeywords;
     var filterKeys = new[] { "days", "date", "length", "target", "reverse", "day", "gameCode", "offset", "endDate", "region", "week", "periods", "endDraw", "prize", "sort", "q", "page", "station", "weekday", "game" };
     var filters = request.Query.Where(x => filterKeys.Contains(x.Key, StringComparer.OrdinalIgnoreCase)).OrderBy(x => x.Key, StringComparer.Ordinal).ToList();
     var editorialListing = new[] { "/tin-tuc", "/tin-tuc/vietlott", "/tin-tuc/trung-thuong-vietlott", "/tin-tuc/huong-dan" }.Contains(path, StringComparer.Ordinal);
@@ -55,6 +58,16 @@ namespace XoSoWeb.Services
         && f.Value.Count == 1 && int.TryParse(f.Value[0], NumberStyles.None, CultureInfo.InvariantCulture, out var page) && page > 0);
     var noindex = !Site.AllowIndexing || (filters.Count > 0 && !editorialPagination) || (bool?)viewData["NoIndex"] == true;
     var graph = new List<object> { new Dictionary<string, object> { ["@type"] = "WebSite", ["@id"] = Site.Absolute("/#website"), ["url"] = Site.Absolute("/"), ["name"] = Site.SiteName, ["inLanguage"] = "vi" } };
+    graph.Add(new Dictionary<string, object> {
+        ["@type"] = "WebPage",
+        ["@id"] = canonical + "#webpage",
+        ["url"] = canonical,
+        ["name"] = title,
+        ["description"] = description,
+        ["inLanguage"] = "vi",
+        ["isPartOf"] = new Dictionary<string, object> { ["@id"] = Site.Absolute("/#website") },
+        ["keywords"] = keywords
+    });
     if (!string.IsNullOrWhiteSpace(Site.OrganizationName))
     {
         var organization = new Dictionary<string, object> { ["@type"] = "Organization", ["@id"] = Site.Absolute("/#organization"), ["name"] = Site.OrganizationName, ["url"] = Site.Absolute("/") };
@@ -87,7 +100,7 @@ namespace XoSoWeb.Services
                 using var articleDocument = JsonDocument.Parse(articleStructuredJson);
                 graph.Add(articleDocument.RootElement.Clone());
             }
-            return new SeoMetadata { Title = title, Description = description, Canonical = canonical, NoIndex = noindex,
+            return new SeoMetadata { Title = title, Description = description, Keywords = keywords, Canonical = canonical, NoIndex = noindex,
                 StructuredJson = JsonSerializer.Serialize(new Dictionary<string, object> { ["@context"] = "https://schema.org", ["@graph"] = graph }) };
         }
     }

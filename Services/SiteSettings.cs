@@ -38,6 +38,7 @@ namespace XoSoWeb.Services
         public string VerificationProcess { get; set; }
         public string SearchConsoleVerification { get; set; }
         public string AnalyticsId { get; set; }
+        public string SeoKeywords { get; set; } = "xổ số trực tiếp, xổ số miền bắc, xổ số miền, số hôm nay, xổ số ba miền, xsmb hôm nay, xổ số hôm quả, kết quả xổ số, xs 3 miền, xổ số 3 miền, kết quả xổ số hôm nay, xổ số vietlott, kết quả xổ số miền bắc, kết quả xổ số ba miền, xổ số kết quả xổ số, kết quả xổ số kết quả xổ số, kết quả xổ số kết quả, quả xổ số ba miền, kết quả số, kết quả kết quả xổ số, quả xổ số, số kết quả xổ số hôm nay, thống kê xổ số ba miền, xổ số kết quả, kết xổ số, kết quả xổ, số kết quả, số kết quả xổ số, xổ số kết quả xổ số ngày hôm nay, kết quả xổ số trực tiếp ba miền, kê quả xổ số, xổ số, xổ số miền ba miền, xổ số coi xổ số, số xổ số, kqxs, xsmb, xsmn, xsmt, số hôm nay, kết quả";
         // Compatibility with deployments that already configure this setting.
         public string ShareImagePath { get => DefaultShareImage; set => DefaultShareImage = value; }
         public string LiveSocketUrl { get; set; }

@@ -29,7 +29,7 @@ void ValidateRenderedSeo(string html, string path, string origin)
 {
     var decoded = System.Net.WebUtility.HtmlDecode(html);
     Check(System.Text.RegularExpressions.Regex.Matches(html, "<h1[ >]").Count == 1, "single content H1: " + path);
-    Check(System.Text.RegularExpressions.Regex.IsMatch(html, "<title>[^<]+</title>") && html.Contains("name=\"description\" content=\"") && !html.Contains("name=\"keywords\""), "title and description without keywords: " + path);
+    Check(System.Text.RegularExpressions.Regex.IsMatch(html, "<title>[^<]+</title>") && html.Contains("name=\"description\" content=\"") && html.Contains("name=\"keywords\" content=\""), "title, description and keywords: " + path);
     var scripts = System.Text.RegularExpressions.Regex.Matches(html, "<script type=\"application/ld[+]json\">(.*?)</script>", System.Text.RegularExpressions.RegexOptions.Singleline);
     Check(scripts.Count > 0, "JSON-LD present: " + path);
     foreach (System.Text.RegularExpressions.Match script in scripts)
@@ -39,6 +39,10 @@ void ValidateRenderedSeo(string html, string path, string origin)
         foreach (var node in json.RootElement.GetProperty("@graph").EnumerateArray())
         {
             Check(node.TryGetProperty("@type", out var type) && !node.TryGetProperty("type", out _), "JSON-LD node type: " + path);
+            if (type.GetString() == "WebPage")
+            {
+                Check(node.TryGetProperty("keywords", out var keywords) && keywords.GetString().Contains("kết quả xổ số"), "JSON-LD WebPage keywords: " + path);
+            }
             if (type.GetString() != "BreadcrumbList") continue;
             var canonicalMatch = System.Text.RegularExpressions.Regex.Match(decoded, "rel=\"canonical\" href=\"([^\"]+)\"");
             Check(node.GetProperty("itemListElement").EnumerateArray().Last().GetProperty("item").GetString() == canonicalMatch.Groups[1].Value, "breadcrumb current URL equals canonical: " + path);
@@ -207,6 +211,7 @@ context.Request.Host = new HostString("attacker.invalid");
 var viewData = new ViewDataDictionary(new EmptyModelMetadataProvider(), new ModelStateDictionary()) { ["Title"] = "History" };
 var seo = SeoMetadata.Create(site, context.Request, viewData);
 Check(seo.Canonical == "https://example.org/xo-so-mien-bac/17-10-2024", "historical canonical ignores hostile Host");
+Check(seo.Keywords.Contains("xổ số trực tiếp") && seo.Keywords.Contains("kết quả xổ số"), "shared SEO metadata includes configured lottery keywords");
 Check(new SiteSettings().SiteName == "Xem Nhanh" && new SiteSettings().LogoUrl == "/images/logo.webp" && new SiteSettings().FaviconUrl == "/images/favicon.ico", "brand defaults use the supplied Xem Nhanh logo and favicon");
 var brandRequest = new DefaultHttpContext(); brandRequest.Request.Path = "/";
 var homeMetadata = SeoMetadata.Create(new SiteSettings { SiteUrl = "https://example.org" }, brandRequest.Request, viewData);

@@ -7,6 +7,7 @@
 }
 <title>@seo.Title</title>
 <meta name="description" content="@seo.Description" />
+@if (!string.IsNullOrWhiteSpace(seo.Keywords)) { <meta name="keywords" content="@seo.Keywords" /> }
 <meta name="robots" content="@(seo.NoIndex ? "noindex,follow" : "index,follow")" />
 <link rel="canonical" href="@seo.Canonical" />
 <meta property="og:type" content="@(ViewData["OgType"]?.ToString() ?? "website")" />
