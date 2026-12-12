@@ -59,7 +59,7 @@ Check(NumberRhythmCalculator.CreateDay(end, null) == null, "null draw excluded")
 var policy = new QueryCollection(new Dictionary<string, Microsoft.Extensions.Primitives.StringValues> {
     ["endDate"] = "2026-10-24", ["days"] = "30", ["target"] = "loto", ["sort"] = "frequency", ["q"] = "00,12"
 });
-Check(PublicQueryPolicy.Applies("/thong-ke/nhip-so-mien-bac") && PublicQueryPolicy.IsValid("/thong-ke/nhip-so-mien-bac", policy), "public middleware accepts new page and filters");
+Check(PublicQueryPolicy.Applies("/thong-ke/tong-hop-mien-bac") && PublicQueryPolicy.IsValid("/thong-ke/tong-hop-mien-bac", policy), "public middleware accepts new page and filters");
 var controller = new HomeController(null, null, null);
 Check(await controller.NumberRhythm(days: 0) is BadRequestResult && await controller.NumberRhythm(days: 121) is BadRequestResult, "day bounds rejected before database access");
 Check(await controller.NumberRhythm(q: "abc") is BadRequestResult && await controller.NumberRhythm(q: ",,") is BadRequestResult, "invalid pair input rejected");
@@ -115,20 +115,20 @@ var address = app.Services.GetRequiredService<IServer>().Features.Get<IServerAdd
 using var client = new HttpClient { BaseAddress = new Uri(address) };
 var html = await client.GetStringAsync("/__rhythm-fixture");
 var document = new HtmlParser().ParseDocument(html);
-Check(document.QuerySelectorAll("h1").Length == 1 && document.QuerySelector("h1").TextContent.Contains("Nhịp số miền Bắc"), "compiled Razor renders the chosen title");
+Check(document.QuerySelectorAll("h1").Length == 1 && document.QuerySelector("h1").TextContent.Contains("Thống kê tổng hợp miền Bắc"), "compiled Razor renders the chosen title");
 Check(document.QuerySelectorAll(".rhythm-number-row [data-column]").Length == 100 && document.QuerySelectorAll(".rhythm-table tbody tr").Length == 7, "rendered matrix contains all pair columns and calendar dates");
 Check(document.QuerySelectorAll(".rhythm-missing-row").Length == 1 && document.QuerySelectorAll(".rhythm-missing-row td").All(td => td.TextContent == "—"), "rendered missing-day cells show explicit placeholder");
 Check(document.QuerySelector("tbody .is-special[data-column='12']")?.TextContent.Trim().StartsWith("2") == true
     && document.QuerySelector("tbody .is-special[data-column='12']").TextContent.Contains("ĐB"), "special-prize highlight preserves total hit count and accessible label");
 Check(document.QuerySelector("tfoot [data-column='00']").TextContent.Contains("≥"), "censored gap shown as lower bound");
-Check(document.QuerySelectorAll("a[href='/thong-ke/nhip-so-mien-bac']").Length == 3, "new entry appears in desktop, mobile and sidebar menus");
+Check(document.QuerySelectorAll("a[href='/thong-ke/tong-hop-mien-bac']").Length == 3, "new entry appears in desktop, mobile and sidebar menus");
 using (var json = System.Text.Json.JsonDocument.Parse(document.QuerySelector("#rhythm-cycle-data").TextContent))
     Check(json.RootElement.GetArrayLength() == 100 && json.RootElement.EnumerateArray().Single(c => c.GetProperty("number").GetString() == "12").GetProperty("cycles").GetArrayLength() == 1, "dialog receives correctly bounded cycle data");
 var expandedHtml = await client.GetStringAsync("/__rhythm-fixture?expanded=true");
 var expandedDocument = new HtmlParser().ParseDocument(expandedHtml);
 Check(expandedDocument.QuerySelector(".rhythm-expanded") != null && expandedDocument.QuerySelector("#topbar") == null, "expanded view uses its own layout without site navigation");
-Check(expandedDocument.QuerySelector("form.rhythm-filter").GetAttribute("action") == "/thong-ke/nhip-so-mien-bac/phong-to"
-    && expandedDocument.QuerySelector("#rhythm-expand").GetAttribute("href").StartsWith("/thong-ke/nhip-so-mien-bac?"), "expanded filters remain on separate view and return link preserves filter values");
+Check(expandedDocument.QuerySelector("form.rhythm-filter").GetAttribute("action") == "/thong-ke/tong-hop-mien-bac/phong-to"
+    && expandedDocument.QuerySelector("#rhythm-expand").GetAttribute("href").StartsWith("/thong-ke/tong-hop-mien-bac?"), "expanded filters remain on separate view and return link preserves filter values");
 Check(expandedDocument.QuerySelector("meta[name='robots']").GetAttribute("content").Contains("noindex")
     && expandedDocument.QuerySelectorAll(".rhythm-number-row [data-column]").Length == 100, "expanded page keeps full matrix and is noindex");
 var emptyHtml = await client.GetStringAsync("/__rhythm-fixture?empty=true");
@@ -140,7 +140,7 @@ if (!homeResponse.IsSuccessStatusCode) throw new Exception(homeHtml);
 var homeDocument = new HtmlParser().ParseDocument(homeHtml);
 Check(homeDocument.QuerySelectorAll("h1").Length == 1 && homeDocument.QuerySelector("#quick-statistics-title").TextContent.Contains("25/10/2026"), "homepage renders quick statistics with correct cutoff heading");
 Check(homeDocument.QuerySelectorAll(".quick-statistics-block").Length == 7 && homeDocument.QuerySelectorAll(".quick-bar-item").Length == 20, "all requested quick-statistics sections and ten sum/touch bars render");
-Check(homeDocument.QuerySelectorAll(".quick-statistics a[href*='nhip-so-mien-bac']").Length > 10, "quick numbers link to working number rhythm route");
+Check(homeDocument.QuerySelectorAll(".quick-statistics a[href*='tong-hop-mien-bac']").Length > 10, "quick numbers link to working number rhythm route");
 Check(homeHtml.IndexOf("quick-statistics-title") > homeHtml.IndexOf("home-region-summary-grid") && homeHtml.IndexOf("quick-statistics-title") < homeHtml.IndexOf("home-vietlott-summary"), "quick statistics placed after regional results and before Vietlott");
 var blankQuickHtml = await client.GetStringAsync("/__home-quick-fixture?empty=true");
 Check(new HtmlParser().ParseDocument(blankQuickHtml).QuerySelector(".quick-statistics-empty").TextContent.Contains("Chưa có kết quả miền Bắc đầy đủ"), "homepage handles empty quick statistics");

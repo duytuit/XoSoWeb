@@ -12,8 +12,8 @@ namespace XoSoWeb.Controllers
 {
     public partial class HomeController
     {
-        [HttpGet("/thong-ke/nhip-so-mien-bac")]
-        [HttpGet("/thong-ke/nhip-so-mien-bac/phong-to")]
+        [HttpGet("/thong-ke/tong-hop-mien-bac")]
+        [HttpGet("/thong-ke/tong-hop-mien-bac/phong-to")]
         public async Task<IActionResult> NumberRhythm(DateTime? endDate = null, int days = 30,
             string target = "loto", string sort = "number", string q = "")
         {

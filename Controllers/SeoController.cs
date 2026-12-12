@@ -53,7 +53,7 @@ namespace XoSoWeb.Controllers
             if (links.Any(x => x.Region != null && x.Date >= LotteryUrls.Today.AddDays(-29))) statisticsPages.Add("/thong-ke");
             var weekStart = LotteryUrls.Today.AddDays(-(((int)LotteryUrls.Today.DayOfWeek + 6) % 7));
             if (links.Any(x => x.Region == "MB" && x.Date >= weekStart)) statisticsPages.Add("/thong-ke-tan-suat-loto");
-            if (links.Any(x => x.Region == "MB" && x.Date >= LotteryUrls.Today.AddDays(-29))) statisticsPages.Add("/thong-ke/nhip-so-mien-bac");
+            if (links.Any(x => x.Region == "MB" && x.Date >= LotteryUrls.Today.AddDays(-29))) statisticsPages.Add("/thong-ke/tong-hop-mien-bac");
             if (links.Any(x => x.Region == "MB" && x.Date == LotteryUrls.Today.AddDays(-1))
                 && links.Any(x => x.Region == "MB" && x.Date == LotteryUrls.Today.AddDays(-2))) statisticsPages.Add("/thong-ke/soi-cau");
             if (statistics != null)

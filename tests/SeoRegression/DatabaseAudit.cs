@@ -43,7 +43,7 @@ public static class DatabaseAudit
         var address = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>().Addresses.Single();
         using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = new Uri(address) };
         var catalog = await app.Services.GetRequiredService<ArchiveCatalog>().GetAsync();
-        var paths = new List<string> { "/", "/xo-so-mien-bac", "/xo-so-mien-trung", "/xo-so-mien-nam", "/thong-ke", "/thong-ke/soi-cau", "/thong-ke/nhip-so-mien-bac", "/thong-ke-tan-suat-loto", "/tin-tuc", "/gioi-thieu", "/nguon-du-lieu", "/lich-quay", "/co-cau-giai-thuong" };
+        var paths = new List<string> { "/", "/xo-so-mien-bac", "/xo-so-mien-trung", "/xo-so-mien-nam", "/thong-ke", "/thong-ke/soi-cau", "/thong-ke/tong-hop-mien-bac", "/thong-ke-tan-suat-loto", "/tin-tuc", "/gioi-thieu", "/nguon-du-lieu", "/lich-quay", "/co-cau-giai-thuong" };
         paths.AddRange(catalog.Where(l => l.Region != null && l.Date.HasValue).GroupBy(l => l.Region).Select(g => g.First().Path));
         paths.AddRange(catalog.Where(l => l.ProvinceCode != null && !l.Date.HasValue).Take(3).Select(l => l.Path));
         paths.AddRange(catalog.Where(l => l.GameCode != null).GroupBy(l => l.GameCode).SelectMany(g => g.Where(l => !l.Date.HasValue).Take(1).Concat(g.Where(l => l.Date.HasValue).Take(1))).Select(l => l.Path));

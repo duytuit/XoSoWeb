@@ -66,6 +66,19 @@
     </section>
     <section class="sc-card sc-summary"><h2>Kết quả soi cầu ngày @Model.Date.ToString("dd/MM/yyyy")</h2>
         <p>Tìm được <strong>@Model.Patterns.Count cầu</strong> chạy ít nhất @Model.Length ngày; <strong>@longerCount cầu</strong> chạy dài hơn @Model.Length ngày.</p>
+        @if (Model.Patterns.Count == 0)
+        {
+            var drawDates = Model.Draws.Select(draw => draw.Date).ToHashSet();
+            var missingAge = Enumerable.Range(2, Model.Length).FirstOrDefault(age => !drawDates.Contains(Model.Date.AddDays(-age)));
+            if (missingAge > 0)
+            {
+                <p>Thiếu bảng kết quả miền Bắc đầy đủ ngày @Model.Date.AddDays(-missingAge).ToString("dd/MM/yyyy"). Cầu @Model.Length ngày cần @(Model.Length + 1) bảng kết quả liên tiếp.</p>
+            }
+            if (Model.LongestMatchingLength > 0 && Model.LongestMatchingLength < Model.Length)
+            {
+                <p><a href="@FilterUrl(Model.LongestMatchingLength, Model.Q)">Xem cầu @Model.LongestMatchingLength ngày</a> với các bộ lọc hiện tại.</p>
+            }
+        }
         <div class="sc-number-list" aria-label="Các cầu tìm được">@for (var i = 0; i < Model.Patterns.Count; i++) {
             var pattern = Model.Patterns[i];
             <a href="#sc-pattern-@i" data-pattern-index="@i" class="sc-number-link @(pattern.Steps.Count > Model.Length ? "is-long" : "")" title="@pattern.Steps.Count ngày · vị trí @(pattern.First + 1) + @(pattern.Second + 1)">@pattern.Number</a>

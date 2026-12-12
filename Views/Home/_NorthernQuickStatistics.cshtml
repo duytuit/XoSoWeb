@@ -6,7 +6,7 @@
 <section class="quick-statistics" aria-labelledby="quick-statistics-title">
     <header class="quick-statistics-header">
         <div><span>Miền Bắc</span><h2 id="quick-statistics-title">Thống kê nhanh · @Model.ForDate.ToString("dd/MM/yyyy")</h2></div>
-        <a href="@Url.Action("NumberRhythm", "Home", new { endDate = Model.EndDate.ToString("yyyy-MM-dd"), days = 30 })">Xem Nhịp số →</a>
+        <a href="@Url.Action("NumberRhythm", "Home", new { endDate = Model.EndDate.ToString("yyyy-MM-dd"), days = 30 })">Xem Thống kê tổng hợp →</a>
     </header>
     @if (Model.DrawCount == 0)
     {

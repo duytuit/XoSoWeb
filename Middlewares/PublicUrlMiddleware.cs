@@ -14,7 +14,9 @@ namespace XoSoWeb.Middlewares
             ["/home"] = "/", ["/home/index"] = "/", ["/home/xosomienbac"] = "/xo-so-mien-bac",
             ["/home/xosomientrung"] = "/xo-so-mien-trung", ["/home/xosomiennam"] = "/xo-so-mien-nam",
             ["/home/vietlott"] = "/vietlott", ["/home/statistics"] = "/thong-ke", ["/home/lotofrequency"] = "/thong-ke-tan-suat-loto",
-            ["/home/about"] = "/lien-he-quang-cao", ["/home/privacy"] = "/privacy", ["/home/terms"] = "/terms", ["/home/support"] = "/support" };
+            ["/home/about"] = "/lien-he-quang-cao", ["/home/privacy"] = "/privacy", ["/home/terms"] = "/terms", ["/home/support"] = "/support",
+            ["/thong-ke/nhip-so-mien-bac"] = "/thong-ke/tong-hop-mien-bac",
+            ["/thong-ke/nhip-so-mien-bac/phong-to"] = "/thong-ke/tong-hop-mien-bac/phong-to" };
         public async Task InvokeAsync(HttpContext context, SiteSettings site)
         {
             if (!site.AllowIndexing) context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";

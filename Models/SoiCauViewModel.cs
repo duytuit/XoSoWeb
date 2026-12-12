@@ -9,6 +9,7 @@ namespace XoSoWeb.Models
         public string Target { get; set; } = "loto";
         public bool Reverse { get; set; } = true;
         public string Q { get; set; } = "";
+        public int LongestMatchingLength { get; set; }
         public List<SoiCauDraw> Draws { get; set; } = new();
         public List<SoiCauPattern> Patterns { get; set; } = new();
     }

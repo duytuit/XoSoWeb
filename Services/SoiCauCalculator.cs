@@ -32,6 +32,7 @@ namespace XoSoWeb.Services
         public static void Calculate(SoiCauViewModel model)
         {
             model.Patterns.Clear();
+            model.LongestMatchingLength = 0;
             var draws = model.Draws.OrderByDescending(d => d.Date).ToList();
             model.Draws = draws;
             if (draws.Count < 2 || draws[0].Date != model.Date.AddDays(-1)) return;
@@ -54,6 +55,7 @@ namespace XoSoWeb.Services
                     if (matched == null) break;
                     pattern.Steps.Add(new SoiCauStep { SourceDate = source.Date, ResultDate = result.Date, Number = candidate, Matched = matched });
                 }
+                model.LongestMatchingLength = Math.Max(model.LongestMatchingLength, pattern.Steps.Count);
                 if (pattern.Steps.Count >= model.Length) model.Patterns.Add(pattern);
             }
             model.Patterns = model.Patterns.OrderByDescending(p => p.Steps.Count).ThenBy(p => p.Number).ThenBy(p => p.First).ThenBy(p => p.Second).ToList();

@@ -265,6 +265,17 @@ context = new DefaultHttpContext(); context.Request.Method = "GET";
 context.Request.Path = "/Home/XoSoMienBac/"; context.Request.QueryString = new QueryString("?day=2");
 await new PublicUrlMiddleware(_ => throw new Exception("Redirect not executed")).InvokeAsync(context, site);
 Check(context.Response.StatusCode == 301 && context.Response.Headers.Location == site.SiteUrl + "/xo-so-mien-bac?day=2", "legacy alias in a single redirect preserves query");
+foreach (var suffix in new[] { "", "/phong-to" })
+{
+    context = new DefaultHttpContext();
+    context.Request.Method = "GET";
+    context.Request.Path = "/thong-ke/nhip-so-mien-bac" + suffix;
+    context.Request.QueryString = new QueryString("?days=30&target=special&q=12%2C34");
+    await new PublicUrlMiddleware(_ => throw new Exception("Redirect not executed")).InvokeAsync(context, site);
+    Check(context.Response.StatusCode == 301
+        && context.Response.Headers.Location == site.SiteUrl + "/thong-ke/tong-hop-mien-bac" + suffix + context.Request.QueryString,
+        "legacy Northern statistics URL redirects and preserves filters: " + suffix);
+}
 bool called = false;
 context = new DefaultHttpContext(); context.Request.Method = "GET"; context.Request.Path = "/xo-so-mien-bac";
 await new PublicUrlMiddleware(_ => { called = true; return Task.CompletedTask; }).InvokeAsync(context, site);
